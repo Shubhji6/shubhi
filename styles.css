@@ -1,0 +1,191 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --accent: #2463eb;
+  --accent-dark: #1a49ad;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #dbe2ef;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.app-header h1 { margin-bottom: 0.25rem; }
+.app-header p { margin-top: 0; color: var(--muted); }
+
+.tabs {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.tab-button {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tab-button.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+}
+
+.form-card form,
+.calculator-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label, legend {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  background: white;
+}
+
+.input-field { width: 100%; }
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.35rem 0.75rem;
+}
+
+.inline-options {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+}
+
+.inline-options label,
+.checkbox-grid label {
+  font-weight: 500;
+}
+
+.primary-button,
+.voice-controls button {
+  border: none;
+  border-radius: 10px;
+  padding: 0.58rem 0.95rem;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+.primary-button:hover,
+.voice-controls button:hover {
+  background: var(--accent-dark);
+}
+
+.voice-controls {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.voice-controls button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.helper-text {
+  color: var(--muted);
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+}
+
+.voice-playback {
+  width: 100%;
+}
+
+.risk-card {
+  margin-top: 1rem;
+}
+
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.risk-grid section {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem;
+}
+
+.risk-pointers ul {
+  margin-top: 0.45rem;
+  padding-left: 1.1rem;
+}
+
+.result-box {
+  margin-top: 0.9rem;
+  background: #eef4ff;
+  border: 1px solid #cfe0ff;
+  border-radius: 10px;
+  padding: 0.8rem;
+  font-weight: 600;
+}
+
+.market-hours {
+  padding-left: 1rem;
+}
+
+@media (max-width: 860px) {
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+}
