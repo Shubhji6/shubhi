@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Journal Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>Trading Journal Pro</h1>
+      <p>Track every trade, manage risk, and use practical tools in one place.</p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Trading app tabs">
+      <button class="tab-button active" data-tab="journal" role="tab" aria-selected="true">Trading Journal</button>
+      <button class="tab-button" data-tab="tools" role="tab" aria-selected="false">Tools</button>
+    </nav>
+
+    <section id="journal" class="tab-panel active" role="tabpanel">
+      <div class="panel-grid">
+        <article class="card">
+          <h2>Journal Calendar</h2>
+          <p>Select the trade date before entering your details.</p>
+          <label for="tradeDate" class="input-label">Trade Date</label>
+          <input id="tradeDate" type="date" class="input-field" />
+          <p id="selectedDateMessage" class="helper-text">No date selected yet.</p>
+        </article>
+
+        <article class="card form-card">
+          <h2>Trade Entry Form</h2>
+          <form id="tradeForm">
+            <div class="form-row">
+              <label for="pair">Trading Pairs</label>
+              <input id="pair" type="text" placeholder="e.g., EUR/USD, GBP/JPY" required />
+            </div>
+
+            <div class="form-row">
+              <label for="timeframe">Timeframe</label>
+              <select id="timeframe" required>
+                <option value="" disabled selected>Select timeframe</option>
+                <option>15m</option>
+                <option>1H</option>
+                <option>4H</option>
+                <option>Daily</option>
+                <option>Weekly</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="session">Session</label>
+              <select id="session" required>
+                <option value="" disabled selected>Select session</option>
+                <option>Asian</option>
+                <option>London</option>
+                <option>New York</option>
+                <option>Overlap (London/New York)</option>
+              </select>
+            </div>
+
+            <fieldset class="form-row">
+              <legend>Confluence</legend>
+              <div class="checkbox-grid">
+                <label><input type="checkbox" name="confluence" value="TJL1" />TJL1</label>
+                <label><input type="checkbox" name="confluence" value="TJL2" />TJL2</label>
+                <label><input type="checkbox" name="confluence" value="QML" />QML</label>
+                <label><input type="checkbox" name="confluence" value="Fourth Level" />Fourth Level</label>
+                <label><input type="checkbox" name="confluence" value="Double Top" />Double Top</label>
+                <label><input type="checkbox" name="confluence" value="Double Bottom" />Double Bottom</label>
+                <label><input type="checkbox" name="confluence" value="Demand" />Demand</label>
+                <label><input type="checkbox" name="confluence" value="Supply" />Supply</label>
+                <label><input type="checkbox" name="confluence" value="RBS" />RBS</label>
+                <label><input type="checkbox" name="confluence" value="SBR" />SBR</label>
+                <label><input type="checkbox" name="confluence" value="Level 3" />Level 3</label>
+                <label><input type="checkbox" name="confluence" value="Extreme A Plus" />Extreme A Plus</label>
+                <label><input type="checkbox" name="confluence" value="Change of Character" />Change of Character</label>
+                <label><input type="checkbox" name="confluence" value="Dual Change of Character" />Dual Change of Character</label>
+                <label><input type="checkbox" name="confluence" value="FVG" />FVG (Fair Value Gap)</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-row inline-options">
+              <legend>Bias (Multi-select)</legend>
+              <label><input type="checkbox" name="bias" value="Buy" /> Buy</label>
+              <label><input type="checkbox" name="bias" value="Sell" /> Sell</label>
+            </fieldset>
+
+            <div class="form-row">
+              <label for="screenshots">Upload Screenshots</label>
+              <input id="screenshots" type="file" accept="image/*" multiple />
+            </div>
+
+            <div class="form-row">
+              <label for="comments">Detailed Comments</label>
+              <textarea id="comments" rows="4" placeholder="What did you see, execute, and learn?"></textarea>
+            </div>
+
+            <div class="form-row">
+              <label for="mistakes">Mistakes & Improvements</label>
+              <textarea id="mistakes" rows="4" placeholder="Document mistakes and action plan for next trade."></textarea>
+            </div>
+
+            <div class="form-row">
+              <label>Voice Note</label>
+              <div class="voice-controls">
+                <button type="button" id="startRecord">Start Recording</button>
+                <button type="button" id="stopRecord" disabled>Stop Recording</button>
+              </div>
+              <audio id="voicePlayback" controls class="voice-playback"></audio>
+              <p id="voiceStatus" class="helper-text">Voice recorder ready.</p>
+            </div>
+
+            <button class="primary-button" type="submit">Save Trade Entry</button>
+          </form>
+        </article>
+      </div>
+
+      <article class="card risk-card">
+        <h2>Risk Management (Multi-Timeframe Analysis)</h2>
+        <div class="risk-grid">
+          <section>
+            <h3>Case 1</h3>
+            <p>When 1H, 4H, and Daily are all in one-sided trend alignment, focus on entries only at <strong>1H levels</strong>.</p>
+          </section>
+          <section>
+            <h3>Case 2</h3>
+            <p>When 1H and 4H share the same trend but Daily is opposite, avoid forcing entries and wait for <strong>Daily levels</strong>.</p>
+          </section>
+          <section>
+            <h3>Case 3</h3>
+            <p>When 1H differs while 4H and Daily align, remain patient and take setups only at <strong>4H levels</strong>.</p>
+          </section>
+        </div>
+
+        <div class="risk-pointers">
+          <h3>TP, Quantity & Capital Protection Rules</h3>
+          <ul>
+            <li>Take trades with <strong>100% quantity only</strong> at QML, Fourth Level, Double Top, Double Bottom, or TJL2.</li>
+            <li>Implement strict stop loss on every trade to protect capital.</li>
+            <li>Use partial profit booking as per timeframe structure.</li>
+            <li>Set take-profit one timeframe lower than the execution timeframe at <strong>A Plus levels</strong>.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section id="tools" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel-grid">
+        <article class="card">
+          <h2>Forex Position Size Calculator</h2>
+          <p>Estimate lot size using account size, risk %, and stop-loss pips.</p>
+          <form id="positionSizeForm" class="calculator-form">
+            <div class="form-row">
+              <label for="accountBalance">Account Balance (USD)</label>
+              <input id="accountBalance" type="number" min="0" step="0.01" required />
+            </div>
+            <div class="form-row">
+              <label for="riskPercent">Risk per Trade (%)</label>
+              <input id="riskPercent" type="number" min="0" max="100" step="0.1" required />
+            </div>
+            <div class="form-row">
+              <label for="stopLossPips">Stop Loss (pips)</label>
+              <input id="stopLossPips" type="number" min="0.1" step="0.1" required />
+            </div>
+            <div class="form-row">
+              <label for="pipValue">Pip Value per Standard Lot (USD)</label>
+              <input id="pipValue" type="number" min="0.01" step="0.01" value="10" required />
+            </div>
+            <button class="primary-button" type="submit">Calculate Position Size</button>
+          </form>
+          <p id="positionResult" class="result-box">Enter values to calculate your lot size.</p>
+        </article>
+
+        <article class="card">
+          <h2>Forex Market Hours (IST)</h2>
+          <p>Major sessions adjusted for Indian Standard Time (UTC+5:30).</p>
+          <ul class="market-hours">
+            <li><strong>Sydney:</strong> 2:30 AM - 11:30 AM IST</li>
+            <li><strong>Tokyo:</strong> 5:30 AM - 2:30 PM IST</li>
+            <li><strong>London:</strong> 12:30 PM - 9:30 PM IST</li>
+            <li><strong>New York:</strong> 6:30 PM - 3:30 AM IST</li>
+            <li><strong>London/New York Overlap:</strong> 6:30 PM - 9:30 PM IST</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
